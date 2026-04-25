@@ -1,0 +1,24 @@
+{
+  "name": "infusion-pump-verifier-cli",
+  "version": "1.0.0",
+  "description": "输液泵给药记录交叉核验系统 CLI 工具",
+  "main": "dist/index.js",
+  "bin": {
+    "infusion-verify": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node src/index.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "axios": "^1.6.7",
+    "jsonschema": "^1.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  }
+}

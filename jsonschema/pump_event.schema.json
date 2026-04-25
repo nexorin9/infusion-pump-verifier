@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "输液泵事件",
+  "description": "输液泵推注事件的JSON Schema定义",
+  "type": "object",
+  "required": ["pump_id", "patient_id", "patient_name", "bed_id", "medication_name", "start_time", "preset_total_volume", "actual_infused_volume"],
+  "properties": {
+    "pump_id": {
+      "type": "string",
+      "description": "输液泵设备ID"
+    },
+    "patient_id": {
+      "type": "string",
+      "description": "患者ID"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "患者姓名"
+    },
+    "bed_id": {
+      "type": "string",
+      "description": "床号"
+    },
+    "medication_name": {
+      "type": "string",
+      "description": "药品名称"
+    },
+    "concentration": {
+      "type": ["string", "null"],
+      "description": "药品浓度"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "开始推注时间"
+    },
+    "end_time": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "结束推注时间"
+    },
+    "preset_total_volume": {
+      "type": "number",
+      "minimum": 0,
+      "description": "预设总体积 (ml)"
+    },
+    "pause_events": {
+      "type": "array",
+      "description": "暂停事件列表",
+      "items": {
+        "$ref": "#/definitions/PauseEvent"
+      },
+      "default": []
+    },
+    "rate_change_events": {
+      "type": "array",
+      "description": "速率变化事件列表",
+      "items": {
+        "$ref": "#/definitions/RateChangeEvent"
+      },
+      "default": []
+    },
+    "actual_infused_volume": {
+      "type": "number",
+      "minimum": 0,
+      "description": "实际输注量 (ml)"
+    },
+    "alert_events": {
+      "type": "array",
+      "description": "报警事件列表",
+      "items": {
+        "$ref": "#/definitions/AlertEvent"
+      },
+      "default": []
+    }
+  },
+  "definitions": {
+    "PauseEvent": {
+      "type": "object",
+      "required": ["time", "reason"],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "暂停发生时间"
+        },
+        "reason": {
+          "type": "string",
+          "description": "暂停原因"
+        },
+        "resume_time": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "恢复时间"
+        }
+      }
+    },
+    "RateChangeEvent": {
+      "type": "object",
+      "required": ["time", "old_rate", "new_rate"],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "速率变化时间"
+        },
+        "old_rate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "原速率 (ml/h)"
+        },
+        "new_rate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "新速率 (ml/h)"
+        }
+      }
+    },
+    "AlertEvent": {
+      "type": "object",
+      "required": ["time", "alert_type"],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "报警发生时间"
+        },
+        "alert_type": {
+          "type": "string",
+          "description": "报警类型"
+        },
+        "alert_message": {
+          "type": ["string", "null"],
+          "description": "报警详情描述"
+        }
+      }
+    }
+  }
+}

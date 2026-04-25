@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HIS给药记录",
+  "description": "HIS系统给药/输液医嘱记录的JSON Schema定义",
+  "type": "object",
+  "required": ["order_id", "patient_id", "patient_name", "bed_id", "medication_name", "dosage", "dosage_unit", "route", "order_time", "start_time", "execution_status"],
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "医嘱ID"
+    },
+    "patient_id": {
+      "type": "string",
+      "description": "患者ID"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "患者姓名"
+    },
+    "bed_id": {
+      "type": "string",
+      "description": "床号"
+    },
+    "medication_name": {
+      "type": "string",
+      "description": "药品名称"
+    },
+    "dosage": {
+      "type": "number",
+      "description": "剂量"
+    },
+    "dosage_unit": {
+      "type": "string",
+      "description": "剂量单位"
+    },
+    "route": {
+      "type": "string",
+      "description": "给药途径"
+    },
+    "order_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "医嘱下达时间"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "开始执行时间"
+    },
+    "end_time": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "结束执行时间"
+    },
+    "actual_volume": {
+      "type": ["number", "null"],
+      "description": "实际执行体积 (ml)"
+    },
+    "nurse_id": {
+      "type": ["string", "null"],
+      "description": "护士ID"
+    },
+    "nurse_name": {
+      "type": ["string", "null"],
+      "description": "护士姓名"
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["pending", "completed", "cancelled", "modified"],
+      "description": "执行状态"
+    }
+  }
+}

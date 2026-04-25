@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>输液泵给药记录交叉核验系统 - 差异台账</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>输液泵给药记录交叉核验系统</h1>
+            <p class="subtitle">差异台账可视化</p>
+        </header>
+
+        <div class="controls">
+            <div class="filter-group">
+                <label>差异类型筛选:</label>
+                <select id="diffTypeFilter">
+                    <option value="all">全部</option>
+                    <option value="A">A 类（泵有记录，HIS无记账）</option>
+                    <option value="B">B 类（HIS有记账，泵无记录）</option>
+                    <option value="C">C 类（剂量不一致）</option>
+                    <option value="D">D 类（时间差超过阈值）</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>严重级别:</label>
+                <select id="severityFilter">
+                    <option value="all">全部</option>
+                    <option value="critical">严重（Critical）</option>
+                    <option value="warning">警告（Warning）</option>
+                    <option value="info">提示（Info）</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>搜索:</label>
+                <input type="text" id="searchInput" placeholder="输入患者ID/床号/药品名...">
+            </div>
+            <div class="export-buttons">
+                <button id="exportCsvBtn" class="btn btn-secondary">导出 CSV</button>
+                <button id="exportJsonBtn" class="btn btn-secondary">导出 JSON</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">A类差异:</span>
+                <span id="countA" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">B类差异:</span>
+                <span id="countB" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">C类差异:</span>
+                <span id="countC" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">D类差异:</span>
+                <span id="countD" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">总计:</span>
+                <span id="countTotal" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h2>泵记录列表</h2>
+            <div class="table-container">
+                <table id="pumpTable">
+                    <thead>
+                        <tr>
+                            <th>泵ID</th>
+                            <th>患者ID</th>
+                            <th>患者姓名</th>
+                            <th>床号</th>
+                            <th>药品名</th>
+                            <th>开始时间</th>
+                            <th>结束时间</th>
+                            <th>实际输注量(ml)</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pumpTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h2>HIS记录列表</h2>
+            <div class="table-container">
+                <table id="hisTable">
+                    <thead>
+                        <tr>
+                            <th>医嘱ID</th>
+                            <th>患者ID</th>
+                            <th>患者姓名</th>
+                            <th>床号</th>
+                            <th>药品名</th>
+                            <th>剂量(ml)</th>
+                            <th>开始时间</th>
+                            <th>结束时间</th>
+                            <th>执行状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hisTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h2>差异台账</h2>
+            <div class="table-container">
+                <table id="diffTable">
+                    <thead>
+                        <tr>
+                            <th>差异类型</th>
+                            <th>患者ID</th>
+                            <th>患者姓名</th>
+                            <th>床号</th>
+                            <th>药品名</th>
+                            <th>严重级别</th>
+                            <th>泵记录</th>
+                            <th>HIS记录</th>
+                            <th>差异详情</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diffTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h2>时间线可视化</h2>
+            <div class="timeline-controls">
+                <button id="zoomInBtn" class="btn btn-secondary" onclick="TimelineRenderer.zoomIn()">放大</button>
+                <button id="zoomOutBtn" class="btn btn-secondary" onclick="TimelineRenderer.zoomOut()">缩小</button>
+                <button id="resetZoomBtn" class="btn btn-secondary" onclick="TimelineRenderer.resetZoom()">重置</button>
+                <span class="zoom-level">提示：Ctrl+滚轮可缩放，拖拽可平移</span>
+            </div>
+            <div id="timelineContainer" class="timeline-container">
+                <div id="timeline" class="timeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="timeline.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

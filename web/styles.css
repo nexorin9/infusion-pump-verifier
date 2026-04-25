@@ -1,0 +1,334 @@
+/* 输液泵给药记录交叉核验系统 - 样式表 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.controls {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+.filter-group input {
+    min-width: 250px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.export-buttons {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.stats {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.stat-value {
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.data-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.data-section h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #f8f9fa;
+}
+
+th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 2px solid #dee2e6;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* 差异记录高亮 */
+.diff-highlight {
+    background-color: #fff3cd !important;
+    outline: 2px solid #ffc107;
+    outline-offset: -2px;
+    animation: highlight-pulse 1s ease-in-out 3;
+}
+
+@keyframes highlight-pulse {
+    0%, 100% { outline-color: #ffc107; }
+    50% { outline-color: #ff9800; }
+}
+
+/* 差异类型样式 */
+.diff-A { background-color: #fff3cd; }
+.diff-B { background-color: #d4edda; }
+.diff-C { background-color: #f8d7da; }
+.diff-D { background-color: #cce5ff; }
+
+/* 严重级别样式 */
+.severity-critical {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.severity-warning {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.severity-info {
+    color: #17a2b8;
+}
+
+/* 时间线样式 */
+.timeline-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.zoom-level {
+    font-size: 12px;
+    color: #888;
+    margin-left: 10px;
+}
+
+.timeline-container {
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.timeline {
+    min-height: 200px;
+    position: relative;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.timeline-event {
+    position: absolute;
+    height: 30px;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.timeline-event:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.timeline-pump {
+    background-color: #667eea;
+}
+
+.timeline-his {
+    background-color: #28a745;
+}
+
+.timeline-paused {
+    background-color: #ffc107;
+}
+
+.timeline-diff {
+    background-color: #dc3545;
+}
+
+.timeline-tooltip {
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    z-index: 100;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.timeline-bar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-bar:hover {
+    z-index: 15;
+}
+
+.timeline-diff-marker {
+    position: absolute;
+    width: 3px;
+    background: #dc3545;
+    z-index: 20;
+}
+
+.no-data {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-size: 14px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group select,
+    .filter-group input {
+        width: 100%;
+    }
+
+    .export-buttons {
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
